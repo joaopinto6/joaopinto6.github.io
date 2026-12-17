@@ -80,12 +80,12 @@ export const PROJECTS = [
     links: [['Open Spotify album cover', 'https://spotify-albumcover.netlify.app/'], github('spotify-albumcover')],
   },
   {
-    id: 'custom-termo', name: 'Custom Termo', skills: ['JavaScript', 'Serverless', 'Data storage'],
+    id: 'custom-termo', name: 'Custom Termo', skills: ['JavaScript', 'Serverless', 'Data storage', 'APIs', 'Automated tests'],
     line: 'Wordle, but you pick the word.',
-    alt: 'A word game board where the third guess, PINHA, is correct',
+    alt: 'A word game board where the third guess, PINHAO, is all green',
     text: [
-      'Choose a secret word of 2 to 15 letters, get a link, and send it to a friend. They get six tries.',
-      'Each game is a word saved under a random id, so the link gives nothing away.',
+      'Choose a secret word of 2 to 12 letters, add a hint, and send the link to a friend. They get six tries, and can share the result without giving the word away.',
+      'Guesses are checked on the server, so the word can’t be found in the page. Accents don’t count, and unfinished games are still there after a reload.',
     ],
     links: [['Open Custom Termo', 'https://specialtermo.netlify.app/'], github('custom-termo')],
   },
