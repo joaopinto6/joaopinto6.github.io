@@ -1,15 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" href="style.css">
-    <title>3,14nto</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Mey Pinto, software and AI engineer</title>
+<meta name="description" content="João Mey Pinto is a software and AI engineer in Lisbon. Explore his projects on a pine cone, ask his CV a question, or try to beat his computer vision model.">
+<meta property="og:title" content="João Mey Pinto, software and AI engineer">
+<meta property="og:description" content="Explore projects on a pine cone, ask the CV a question, or try to beat a computer vision model.">
+<meta property="og:image" content="https://joaopinto6.github.io/img/share.jpg">
+<meta property="og:url" content="https://joaopinto6.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joaopinto6.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "João Mey Pinto",
+    "alternateName": "João Pinto",
+    "url": "https://joaopinto6.github.io/",
+    "jobTitle": "Software and AI engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lisbon", "addressCountry": "PT" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Instituto Superior Técnico, University of Lisbon" },
+    "knowsAbout": ["Artificial intelligence", "Computer vision", "Data science", "Software development"],
+    "knowsLanguage": ["pt", "en", "es"],
+    "sameAs": ["https://github.com/joaopinto6"]
+  }
+}
+</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/game.js"></script>
+<script type="module" src="js/ai.js"></script>
+<script type="module" src="js/detector.js"></script>
 </head>
 <body>
-    <h1>Personal portofolio</h1>
-    <ul>
-        <a href="https://joaopinto6.github.io/odin-recipes"><li>Odin-Recipes</li></a>
-    </ul>
+<div class="page">
+  <main class="stage">
+    <svg class="spiral" viewBox="0 0 34 21" aria-hidden="true">
+      <path pathLength="1" d="M0 21A21 21 0 0 1 21 0A13 13 0 0 1 34 13A8 8 0 0 1 26 21A5 5 0 0 1 21 16A3 3 0 0 1 24 13A2 2 0 0 1 26 15A1 1 0 0 1 25 16A1 1 0 0 1 24 15"/>
+    </svg>
+
+    <section class="tile t21" aria-labelledby="name">
+      <span class="num" aria-hidden="true">21</span>
+      <header>
+        <h1 id="name" data-see="engineer 0.99">João Mey Pinto</h1>
+        <p>Software and AI engineer in Lisbon</p>
+      </header>
+      <nav class="picks projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">8 projects</h2>
+        <ul id="projects"></ul>
+      </nav>
+      <svg id="cone" viewBox="-200 -200 400 400" aria-hidden="true" data-see="pine cone 0.98|pineapple 0.34"></svg>
+      <div class="picks skills" role="group" aria-labelledby="skills-title">
+        <h2 id="skills-title">13 skills</h2>
+        <ul id="skills"></ul>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </section>
+
+    <section class="tile t13" aria-labelledby="chat-title">
+      <span class="num" aria-hidden="true">13</span>
+      <div class="chat-head">
+        <div>
+          <h2 id="chat-title" data-see="chatbot 0.94">Ask my CV</h2>
+          <p>An AI answers from 34 facts about me. The seeds that light up are the ones it found.</p>
+        </div>
+        <svg id="seeds" viewBox="-50 -50 100 100" aria-hidden="true" data-see="sunflower 0.71"></svg>
+      </div>
+      <div class="log" id="log" role="log" tabindex="0" aria-label="Conversation">
+        <p class="try">Try one of these:</p>
+        <ul class="try">
+          <li><button type="button">What was your average in the master’s?</button></li>
+          <li><button type="button">What stack did you use for pine-count-web?</button></li>
+          <li><button type="button">Que experiência tens com IA?</button></li>
+        </ul>
+      </div>
+      <form id="ask">
+        <input id="question" name="question" maxlength="500" autocomplete="off" required aria-label="Your question" placeholder="Ask in any language">
+        <button class="xp">Ask</button>
+      </form>
+      <p class="small">Questions go to Google Gemini, so leave out anything private.</p>
+    </section>
+
+    <a class="tile t8" href="#game" data-say="Find the cones in 13 seconds, then see what my model found." data-see="tree 0.97|broccoli 0.28">
+      <span class="num" aria-hidden="true">8</span>
+      <span class="t8-text"><strong>Beat my model</strong> You have 13 seconds to find the pine cones.</span>
+    </a>
+
+    <a class="tile t5" href="#match" data-say="Paste a job description and get an honest comparison with my CV." data-see="opportunity 0.88">
+      <span class="num" aria-hidden="true">5</span>
+      <strong>Hiring?</strong>
+      <span>See how I fit your job.</span>
+    </a>
+
+    <a class="tile t3" href="#cv" data-say="Education, experience and everything else, in plain text." data-see="paper 0.92">
+      <span class="num" aria-hidden="true">3</span>
+      <strong>CV</strong>
+    </a>
+
+    <a class="tile t2" href="mailto:joaomeypinto6@gmail.com" data-say="Email joaomeypinto6@gmail.com" data-see="snail 0.41">
+      <strong aria-hidden="true">@</strong><span class="label">Email me</span>
+    </a>
+
+    <a class="tile t1 git" target="_blank" rel="noopener" href="https://github.com/joaopinto6" data-say="github.com/joaopinto6" data-see="octopus 0.63">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-.9-2.7-.9-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.600 7.600 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.100.2 1.900.1 2.100.5.600.8 1.300.8 2.100 0 3.100-1.900 3.700-3.700 3.900.3.300.6.800.6 1.500v2.200c0 .2.100.5.600.4A8 8 0 0 0 8 0z"/></svg><span class="label">GitHub</span>
+    </a>
+
+    <button class="tile t1 eye" type="button" data-detector aria-pressed="false" data-say="Detector view: see this page the way a vision model would.">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="2.500"/></svg><span class="label">Detector view</span>
+    </button>
+  </main>
+
+  <footer class="status" data-see="Windows XP 0.64">
+    <p id="status">Pick a project or a skill to light up its spiral.</p>
+    <label id="threshold-box" hidden>Minimum confidence <input id="threshold" type="range" min="0.2" max="0.95" step="0.01" value="0.5"> <output id="threshold-value">0.50</output></label>
+    <button type="button" class="xp" data-detector aria-pressed="false">Detector view</button>
+  </footer>
+</div>
+
+<dialog id="project" aria-labelledby="project-title">
+  <div class="bar"><h2 id="project-title"></h2><button type="button" class="close" aria-label="Close">×</button></div>
+  <div class="body" id="project-body"></div>
+</dialog>
+
+<dialog id="game" class="wide" aria-labelledby="game-title">
+  <div class="bar"><h2 id="game-title">Beat my model</h2><button type="button" class="close" aria-label="Close">×</button></div>
+  <div class="body">
+    <p id="game-text" aria-live="polite"></p>
+    <p class="actions"><button type="button" class="xp" id="game-start">Start</button> <button type="button" class="xp" id="game-skip">Just show me the answer</button></p>
+    <div class="timer"><div id="timer"></div></div>
+    <p class="small drag">Drag the photo sideways to see the rest.</p>
+    <div class="photo-scroll">
+      <div class="photo" id="photo">
+        <img id="game-photo" src="img/game-1.webp" width="1200" height="860" alt="Branches of a stone pine photographed by a drone, with small pale cones at some of the tips" loading="lazy">
+        <svg id="marks" viewBox="0 0 1200 860" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="match" aria-labelledby="match-title">
+  <div class="bar"><h2 id="match-title">See how I fit your job</h2><button type="button" class="close" aria-label="Close">×</button></div>
+  <div class="body">
+    <form id="match-form">
+      <label for="job">Paste the job description. The AI compares it with my CV and says where I fall short, too.</label>
+      <textarea id="job" rows="9" maxlength="10000" required></textarea>
+      <p class="actions"><button class="xp">Compare</button> <span class="small">The text goes to Google Gemini, so leave out anything confidential.</span></p>
+    </form>
+    <div id="match-result" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<dialog id="cv" aria-labelledby="cv-title">
+  <div class="bar"><h2 id="cv-title">CV</h2><button type="button" class="close" aria-label="Close">×</button></div>
+  <div class="body cv" data-see="human 0.99">
+    <p class="lead"><strong>João Mey Pinto</strong><br>Software and AI engineer in Lisbon<br><a href="mailto:joaomeypinto6@gmail.com">joaomeypinto6@gmail.com</a>, <a href="tel:+351963669255">+351 963 669 255</a>, <a target="_blank" rel="noopener" href="https://github.com/joaopinto6">github.com/joaopinto6</a></p>
+
+    <h3>Education</h3>
+    <dl>
+      <dt>2023 to 2026</dt>
+      <dd><strong>Master’s in Computer Science and Engineering</strong>, 16/20<br>Instituto Superior Técnico, University of Lisbon<br>Thesis on finding pine cones in drone photos, 18/20. <a href="#florpinea">See FlorPinea</a></dd>
+      <dt>2020 to 2023</dt>
+      <dd><strong>Bachelor’s in Computer Science and Engineering</strong>, 13/20<br>Instituto Superior Técnico, University of Lisbon<br>Includes a semester of design studies at the Faculty of Fine Arts.</dd>
+      <dt>2022 and 2023</dt>
+      <dd><strong>ATHENS Network</strong><br>Short intensive courses at Mines Paris - PSL and Politehnica Bucharest.</dd>
+    </dl>
+
+    <h3>Experience</h3>
+    <dl>
+      <dt>August 2026</dt>
+      <dd><strong>AI &amp; Data summer intern, EY</strong><br>Selected among the top 10 finalists of the national EY AI Challenge. Built and evaluated AI and data solutions for enterprise clients.</dd>
+      <dt>2020 to 2025</dt>
+      <dd><strong>Event operations assistant, Tempo Jovem Oeiras</strong><br>Supported more than 50 public events, from festivals to fairs and concerts.</dd>
+      <dt>Autumn 2021</dt>
+      <dd><strong>English teacher, Helen Doron</strong><br>Taught children through games and music.</dd>
+    </dl>
+
+    <h3>More projects</h3>
+    <dl>
+      <dt>AI</dt><dd><strong>PrescriFácil</strong><br>Reads a photo of a prescription and turns it into a medication schedule. The code is private.</dd>
+      <dt>Data</dt><dd><strong>Amazon products dashboard</strong><br>Interactive charts in D3.js, with two classmates.</dd>
+      <dt>Language</dt><dd><strong><a target="_blank" rel="noopener" href="https://github.com/joaopinto6/NLP-MoviePlots">Film genres from plots</a></strong><br>Guesses a film’s genre from its plot, with scikit-learn.</dd>
+      <dt>Agents</dt><dd><strong>Wildfire agents</strong><br>Simulated drones and robots that put out fires together, with two classmates.</dd>
+      <dt>Graphics</dt><dd><strong>3D scenes</strong><br>A transforming robot and a countryside with a UFO, with two classmates.</dd>
+    </dl>
+
+    <h3>Away from the keyboard</h3>
+    <dl>
+      <dt>Languages</dt><dd>Portuguese (native), English (C2), Spanish (intermediate)</dd>
+      <dt>Cinema</dt><dd>Founded and ran the Taguspark Cinema Club. <a href="#cinema-tagus">See Cinema Tagus</a></dd>
+      <dt>Sport</dt><dd>Competitive water polo</dd>
+      <dt>Student groups</dt><dd>Treasurer of my school’s student association and of Thirst Project Portugal. Photography at NEIIST, events at AEIST, marketing and design at TLMoto.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<div id="boxes" popover="manual" aria-hidden="true"></div>
+<noscript><p>This site needs JavaScript. You can reach me at joaomeypinto6@gmail.com or github.com/joaopinto6.</p></noscript>
 </body>
 </html>

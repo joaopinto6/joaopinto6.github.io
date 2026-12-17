@@ -1,0 +1,25 @@
+// Serves the site and its function on http://localhost:5173. Reads GEMINI_API_KEY from .env.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+
+if (existsSync('.env')) process.loadEnvFile(); else console.warn('No .env file: the AI is off.');
+globalThis.Netlify = { env: { get: (name) => process.env[name] } };
+const { default: ai } = await import('../netlify/functions/ai.mjs');
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost:5173');
+  if (url.pathname.startsWith('/api/')) {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const response = await ai(new Request(url, { method: 'POST', body: Buffer.concat(chunks) }));
+    res.writeHead(response.status, { 'Content-Type': 'application/json' }).end(await response.text());
+    return;
+  }
+  const path = normalize(url.pathname === '/' ? '/index.html' : url.pathname);
+  const type = TYPES[extname(path)];
+  const file = type && await readFile(join(process.cwd(), path)).catch(() => null);
+  res.writeHead(file ? 200 : 404, { 'Content-Type': type ?? 'text/plain', 'Cache-Control': 'no-store' }).end(file || 'Not found');
+}).listen(5173, '127.0.0.1', () => console.log('http://localhost:5173'));

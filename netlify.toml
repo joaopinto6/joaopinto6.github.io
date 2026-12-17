@@ -1,0 +1,10 @@
+# Netlify only runs the AI function. GitHub Pages serves the site.
+[build]
+  command = "node scripts/embed.mjs"
+  publish = "netlify/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  node_bundler = "esbuild"
