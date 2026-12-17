@@ -7,12 +7,12 @@ import { extname, join, normalize } from 'node:path';
 if (existsSync('.env')) process.loadEnvFile(); else console.warn('No .env file: the AI is off.');
 globalThis.Netlify = { env: { get: (name) => process.env[name] } };
 const { default: ai } = await import('../netlify/functions/ai.mjs');
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:5173');
   if (url.pathname.startsWith('/api/')) {
-    if (url.pathname === '/api/visit') { res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"number":42}'); return; } // not a real visit
+    if (url.pathname === '/api/visit') { res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"number":34}'); return; } // not a real visit
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const response = await ai(new Request(url, { method: 'POST', body: Buffer.concat(chunks) }));
