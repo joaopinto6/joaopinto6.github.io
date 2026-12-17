@@ -98,6 +98,9 @@ cone.addEventListener('click', (event) => {
   if (scale) toggle({ project: scale.project });
 });
 
+// Easter egg: a mouse turns the "Pi" in the name into π by hovering (in the CSS), a finger by tapping
+$('pi').addEventListener('click', (event) => { if (event.pointerType !== 'mouse') event.currentTarget.classList.toggle('on'); });
+
 /* ---------- The status bar ---------- */
 
 const status = $('status');

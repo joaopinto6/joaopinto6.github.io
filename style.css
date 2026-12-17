@@ -52,6 +52,15 @@ a.tile:hover, button.tile:hover, .tile[aria-pressed="true"] { background: #ffd20
 .t21 .skills { grid-area: 3 / 1; }
 .t21 header { grid-column: 1 / -1; }
 h1 { font-size: calc(var(--u) * 1.45); line-height: 1.05; letter-spacing: -.055em; width: fit-content; }
+/* Easter egg: "Pi" turns into its symbol, drawn over the letters. They keep their place, so the name doesn't move. */
+#pi { cursor: default; }
+#pi::before { content: ""; display: inline-block; width: .95em; height: .734em; margin: 0 -.99em 0 .04em; background: url(img/pi.svg) center / 100% 100%; opacity: 0; }
+#pi.on { color: transparent; }
+#pi.on::before { opacity: 1; }
+@media (hover: hover) {
+  #pi:hover { color: transparent; }
+  #pi:hover::before { opacity: 1; }
+}
 .t21 header p { font-size: max(13px, calc(var(--u) * .42)); }
 #cone { grid-area: 2 / 2 / 4 / 3; place-self: center; height: calc(var(--u) * 15); aspect-ratio: 1; margin: calc(var(--u) * -1) 0; overflow: visible; cursor: pointer; }
 .picks { z-index: 1; }
