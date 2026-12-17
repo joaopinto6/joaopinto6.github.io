@@ -46,10 +46,18 @@ let picked = {}; // what stays lit when nothing is hovered
 function light({ project, skill }) {
   groups.forEach((g, n) => g.classList.toggle('on', scales[n].project === project || scales[n].skill === skill));
   cone.classList.toggle('picked', Boolean(project || skill));
+  // The names follow: blue for the lit project, gold for the lit skill and whatever goes with either
+  for (const button of document.querySelectorAll('.picks button')) {
+    const { project: id, skill: name } = button.dataset;
+    button.classList.toggle('lit', Boolean(id) && id === project?.id);
+    button.classList.toggle('related', project ? project.skills.includes(name) : Boolean(skill) && name === skill || PROJECTS.some((p) => p.id === id && p.skills.includes(skill)));
+  }
 }
 
 function describe({ project, skill }) {
-  if (project) {
+  if (!project && !skill) {
+    $('info').innerHTML = '<p>Each of the 104 scales is one project and one skill. It’s gold when the project uses the skill.</p>';
+  } else if (project) {
     $('info').innerHTML = `<img src="img/${project.id}.webp" alt=""><p><strong>${project.name}</strong><br>${project.line}<br><a href="#${project.id}">Open ${project.name}</a></p>`;
   } else {
     const using = PROJECTS.filter((p) => p.skills.includes(skill));
@@ -67,9 +75,12 @@ function pick(choice) {
   describe(choice);
 }
 
+// Picking what is already picked clears it
+const toggle = (choice) => pick(choice.project === picked.project && choice.skill === picked.skill ? {} : choice);
+
 const choiceOf = (button) => button.dataset.project ? { project: PROJECTS.find((p) => p.id === button.dataset.project) } : { skill: button.dataset.skill };
 for (const button of document.querySelectorAll('.picks button')) {
-  button.addEventListener('click', () => pick(choiceOf(button)));
+  button.addEventListener('click', () => toggle(choiceOf(button)));
   button.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && light(choiceOf(button)));
   button.addEventListener('pointerleave', () => light(picked));
 }
@@ -84,14 +95,14 @@ cone.addEventListener('pointermove', (event) => {
 cone.addEventListener('pointerleave', () => { light(picked); say(); });
 cone.addEventListener('click', (event) => {
   const scale = scaleUnder(event);
-  if (scale) pick({ project: scale.project });
+  if (scale) toggle({ project: scale.project });
 });
 
 /* ---------- The status bar ---------- */
 
 const status = $('status');
-const restingText = status.textContent;
-function say(text = restingText) { status.textContent = text; }
+// The detector view changes the resting text while it's on
+function say(text = status.dataset.resting) { status.textContent = text; }
 for (const element of document.querySelectorAll('[data-say]')) {
   for (const type of ['pointerenter', 'focus']) element.addEventListener(type, () => say(element.dataset.say));
   for (const type of ['pointerleave', 'blur']) element.addEventListener(type, () => say());
@@ -149,5 +160,5 @@ for (const dialog of document.querySelectorAll('dialog')) {
   for (const type of ['pointerup', 'pointercancel']) bar.addEventListener(type, () => { start = null; });
 }
 
-$('info').innerHTML = '<p>Each of the 104 scales is one project and one skill. It’s gold when the project uses the skill.</p>';
+pick(picked);
 openFromAddress();

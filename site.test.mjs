@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PROJECTS, SKILLS } from './js/projects.js';
 import { retrieve } from './js/retrieve.js';
 import { score } from './js/game.js';
+import { count } from './netlify/lib/count.mjs';
 
 const facts = JSON.parse(readFileSync('data/facts.json', 'utf8'));
 let key = 'test';
@@ -86,6 +87,22 @@ test('a follow-up is searched together with the question before it', async () =>
   await post('/api/ask', { question: 'and the bachelor’s?', history: [{ role: 'user', text: 'What was your average in the master’s?' }, { role: 'model', text: '16' }] });
   assert.match(sent.contents.at(-1).parts[0].text, /\[bachelors\]/);
   assert.equal(sent.contents.length, 3);
+});
+
+test('visitors arriving together all get their own number', async () => {
+  let saved = null, version = 0;
+  const pause = () => new Promise(setImmediate);
+  const store = {
+    getWithMetadata: async () => { const now = saved; await pause(); return now; },
+    set: async (key, data, { onlyIfMatch, onlyIfNew }) => {
+      await pause();
+      if (onlyIfNew ? saved : saved?.etag !== onlyIfMatch) return { modified: false };
+      saved = { data, etag: String(version += 1) };
+      return { modified: true };
+    },
+  };
+  const numbers = await Promise.all([1, 2, 3, 4].map(() => count(store)));
+  assert.deepEqual(numbers.sort(), [1, 2, 3, 4]);
 });
 
 test('bad requests never reach Gemini', async () => {

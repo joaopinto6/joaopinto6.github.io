@@ -39,6 +39,7 @@
 <script type="module" src="js/game.js"></script>
 <script type="module" src="js/ai.js"></script>
 <script type="module" src="js/detector.js"></script>
+<script type="module" src="js/visitor.js"></script>
 </head>
 <body>
 <div class="page">
@@ -119,9 +120,9 @@
   </main>
 
   <footer class="status" data-see="Windows XP 0.64">
-    <p id="status">Pick a project or a skill to light up its spiral.</p>
+    <p id="status" data-resting="Pick a project or a skill to light up its spiral.">Pick a project or a skill to light up its spiral.</p>
     <label id="threshold-box" hidden>Minimum confidence <input id="threshold" type="range" min="0.2" max="0.95" step="0.01" value="0.5"> <output id="threshold-value">0.50</output></label>
-    <button type="button" class="xp" data-detector aria-pressed="false">Detector view</button>
+    <p id="visitor" hidden data-see="vintage 0.77"></p>
   </footer>
 </div>
 

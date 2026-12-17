@@ -6,6 +6,7 @@ My portfolio. The page is a Fibonacci rectangle, and the projects live on a pine
 - **Hiring?** compares a job description with the same facts, gaps included.
 - **Beat my model** is a real drone photo with the real detections from my thesis model.
 - **Detector view** is a joke about the above.
+- **The visitor counter** counts each browser once. Netlify saves only the total.
 
 ## Run it
 
@@ -19,4 +20,4 @@ Then open http://localhost:5173. For the AI, copy `.env.example` to `.env`, add 
 
 ## Where it runs
 
-GitHub Pages serves the site. Netlify runs `netlify/functions/ai.mjs`, which holds the key (`GEMINI_API_KEY`) and limits each visitor to 15 requests a minute. Its address is at the top of `js/ai.js`.
+GitHub Pages serves the site. Netlify runs `netlify/functions/ai.mjs`, which holds the key (`GEMINI_API_KEY`) and limits each visitor to 15 requests a minute. `netlify/functions/visit.mjs` counts visitors. Their address is in `js/api.js`.

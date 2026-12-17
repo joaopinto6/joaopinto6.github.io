@@ -1,7 +1,6 @@
+import { API } from './api.js';
 import { retrieve } from './retrieve.js';
 
-// The Gemini key can't live on GitHub Pages, so a Netlify function holds it.
-const API = location.hostname.endsWith('github.io') ? 'https://joaopinto6-portfolio.netlify.app' : '';
 const $ = (id) => document.getElementById(id);
 const facts = await (await fetch('data/facts.json')).json();
 

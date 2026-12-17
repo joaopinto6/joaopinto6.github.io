@@ -6,6 +6,7 @@ const layer = $('boxes'), slider = $('threshold'), buttons = document.querySelec
 const COLOURS = ['#e02020', '#c04800', '#00707c', '#344593', '#5a42e0', '#a3189c', '#0b7a3b'];
 const colourOf = (label) => COLOURS[[...label].reduce((sum, c) => sum + c.charCodeAt(0), 0) % COLOURS.length];
 
+const status = $('status'), usual = status.dataset.resting;
 let on = false, pointer = null, movedAt = 0;
 const boxes = new Map();
 
@@ -58,9 +59,9 @@ function toggle() {
   on = !on;
   for (const button of buttons) button.setAttribute('aria-pressed', on);
   $('threshold-box').hidden = !on;
+  status.textContent = status.dataset.resting = on ? 'A joke, not my real model. Lower the confidence for worse guesses.' : usual;
   if (on) {
     layer.showPopover();
-    $('status').textContent = 'A joke, not my real model. Lower the confidence for worse guesses.';
     requestAnimationFrame(detect);
   } else {
     layer.hidePopover();

@@ -12,6 +12,7 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:5173');
   if (url.pathname.startsWith('/api/')) {
+    if (url.pathname === '/api/visit') { res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"number":42}'); return; } // not a real visit
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const response = await ai(new Request(url, { method: 'POST', body: Buffer.concat(chunks) }));
