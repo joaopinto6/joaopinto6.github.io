@@ -3,6 +3,7 @@ import { beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { PROJECTS, SKILLS } from './js/projects.js';
 import { retrieve } from './js/retrieve.js';
+import { pages } from './scripts/pages.mjs';
 import { PHOTOS, points, score } from './js/game.js';
 import { count } from './netlify/lib/count.mjs';
 import { cleanName, judge, scores } from './netlify/lib/scores.mjs';
@@ -159,6 +160,10 @@ test('looking at the board saves nothing', async () => {
   assert.deepEqual(await scores({ secret: ana }, store), { top: [], you: null, total: 0, record: false });
   assert.equal((await scores({}, store)).status, 400);
   assert.equal(store.saved.size, 0);
+});
+
+test('the pages for search engines match the projects (npm run pages)', async () => {
+  for (const [path, content] of Object.entries(await pages())) assert.equal(readFileSync(path, 'utf8').replace(/\r\n/g, '\n'), content, path);
 });
 
 test('bad requests never reach Gemini', async () => {

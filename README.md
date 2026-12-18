@@ -17,7 +17,7 @@ Needs Node.js 24. There is nothing to install.
 npm run dev
 ```
 
-Then open http://localhost:5173. For the AI, copy `.env.example` to `.env`, add a [Google AI Studio](https://aistudio.google.com/apikey) key, and run `npm run embed` once and after every change to the facts. `npm test` runs the tests.
+Then open http://localhost:5173. For the AI, copy `.env.example` to `.env`, add a [Google AI Studio](https://aistudio.google.com/apikey) key, and run `npm run embed` once and after every change to the facts. After changing a project, run `npm run pages`, which rewrites the project pages and the sitemap. `npm test` runs the tests.
 
 ## Where it runs
 

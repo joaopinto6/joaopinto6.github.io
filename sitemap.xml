@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://joaopinto6.github.io/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://joaopinto6.github.io/</loc><xhtml:link rel="alternate" hreflang="en" href="https://joaopinto6.github.io/"/><xhtml:link rel="alternate" hreflang="pt" href="https://joaopinto6.github.io/pt/"/></url>
+  <url><loc>https://joaopinto6.github.io/pt/</loc><xhtml:link rel="alternate" hreflang="en" href="https://joaopinto6.github.io/"/><xhtml:link rel="alternate" hreflang="pt" href="https://joaopinto6.github.io/pt/"/></url>
+  <url><loc>https://joaopinto6.github.io/projects/florpinea/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/burlometro/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/bubble-todo/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/bart-web/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/wordoftheday/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/cinema-tagus/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/spotify-albumcover/</loc></url>
+  <url><loc>https://joaopinto6.github.io/projects/custom-termo/</loc></url>
 </urlset>

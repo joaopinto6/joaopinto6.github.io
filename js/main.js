@@ -163,8 +163,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
   for (const type of ['pointerup', 'pointercancel']) bar.addEventListener(type, () => { start = null; });
 }
 
-// The printed CV has its own list of projects and its own cone
-$('cv-projects').innerHTML = PROJECTS.map(({ name, line }) => `<dt>${name}</dt><dd>${line}</dd>`).join('') + `<dt>Skills</dt><dd>${SKILLS.join(', ')}</dd>`;
+// The printed CV has its own cone
 $('paper-cone').innerHTML = cone.innerHTML.replace('id="bark"', 'id="paper-bark"').replace('id="nut"', 'id="paper-nut"');
 
 pick(picked);

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlorPinea, by João Mey Pinto</title>
+<meta name="description" content="Counts young pine cones in drone photos. Stone pine cones take about three years to mature. Counting the young ones from the air tells a grower how big a…">
+<link rel="canonical" href="https://joaopinto6.github.io/projects/florpinea/">
+<meta property="og:title" content="FlorPinea, by João Mey Pinto">
+<meta property="og:description" content="Counts young pine cones in drone photos.">
+<meta property="og:image" content="https://joaopinto6.github.io/img/florpinea.webp">
+<meta property="og:url" content="https://joaopinto6.github.io/projects/florpinea/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"FlorPinea","url":"https://joaopinto6.github.io/projects/florpinea/","description":"Counts young pine cones in drone photos.","image":"https://joaopinto6.github.io/img/florpinea.webp","keywords":"Python, JavaScript, Computer vision, APIs","author":{"@type":"Person","@id":"https://joaopinto6.github.io/#joao","name":"João Mey Pinto","url":"https://joaopinto6.github.io/"},"codeRepository":"https://github.com/joaopinto6/pine-cone-detection"}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="document">
+<main class="window">
+  <div class="bar"><a href="/">João Mey Pinto</a></div>
+  <article class="body">
+    <h1>FlorPinea</h1>
+    <p>Counts young pine cones in drone photos.</p>
+    <img class="shot" src="/img/florpinea.webp" width="960" height="600" alt="A stone pine seen from above, with its outline and 80 detected cones marked">
+    <p class="links"><a href="https://github.com/joaopinto6/pine-cone-detection" target="_blank" rel="noopener">Thesis code</a><a href="https://github.com/joaopinto6/pine-cone-detection/blob/main/joao-pinto-dissertacao.pdf" target="_blank" rel="noopener">Read the thesis (PDF)</a><a href="/#game">Play against the model</a></p>
+    <p>Stone pine cones take about three years to mature. Counting the young ones from the air tells a grower how big a harvest will be, years ahead. This was my master’s thesis, and then a web app.</p>
+    <p>The hard part is size: a cone is about 25 pixels wide in a 5472 × 3648 photo. I fine-tuned YOLOv8 and ran it over 640-pixel tiles, so the cones never get shrunk away.</p>
+    <table><thead><tr><th scope="col">Method</th><th scope="col">F1-score</th></tr></thead><tbody><tr><td>OpenCV, no learning</td><td>0.449</td></tr><tr><td>YOLOv8 Nano</td><td>0.987</td></tr><tr><td>YOLOv8 Small</td><td>0.989</td></tr></tbody></table>
+    <p><strong>Uses</strong> Python, JavaScript, Computer vision, APIs</p>
+    <p class="small">YOLO scores are from 9 test photos kept out of training. The OpenCV score is over the whole set. The app’s code is private.</p>
+    <h2>More by João</h2>
+    <p>João Mey Pinto is a software and AI engineer in Lisbon. <a href="/">See the whole portfolio</a> or <a href="/#cv">read the CV</a>.</p>
+    <ul class="more">
+      <li><a href="/projects/burlometro/">Burlómetro</a>: Tells you if a message looks like a scam.</li>
+      <li><a href="/projects/bubble-todo/">Bubble TODO</a>: My paper TODO page, on a 2012 Raspberry Pi.</li>
+      <li><a href="/projects/bart-web/">Bartolomeu Gusmão</a>: A painter’s portfolio, for my cousin.</li>
+      <li><a href="/projects/wordoftheday/">Palavra do Dia</a>: A new Portuguese word by email each morning.</li>
+      <li><a href="/projects/cinema-tagus/">Cinema Tagus</a>: Film suggestions for the club I founded.</li>
+      <li><a href="/projects/spotify-albumcover/">Spotify album cover</a>: Turns a spare screen into a record sleeve.</li>
+      <li><a href="/projects/custom-termo/">Custom Termo</a>: Wordle, but you pick the word.</li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>

@@ -34,7 +34,7 @@ createServer(async (req, res) => {
     res.writeHead(response.status, { 'Content-Type': 'application/json' }).end(await response.text());
     return;
   }
-  const path = normalize(url.pathname === '/' ? '/index.html' : url.pathname);
+  const path = normalize(url.pathname.replace(/\/$/, '/index.html'));
   const type = TYPES[extname(path)];
   const file = type && await readFile(join(process.cwd(), path)).catch(() => null);
   res.writeHead(file ? 200 : 404, { 'Content-Type': type ?? 'text/plain', 'Cache-Control': 'no-store' }).end(file || 'Not found');

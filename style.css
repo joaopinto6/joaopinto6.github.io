@@ -102,8 +102,8 @@ h1 { font-size: calc(var(--u) * 1.45); line-height: 1.05; letter-spacing: -.055e
 .t13 > .small { padding-right: 4em; }
 
 /* 8, 5, 3, 2, 1, 1 */
-.t8 { display: flex; align-items: flex-end; background: url(img/game-1.webp) 8% 62% / 320%; overflow: hidden; }
-a.t8:hover { background: url(img/game-1.webp) 8% 62% / 350%; }
+.t8 { display: flex; align-items: flex-end; background: url(img/game-tile.webp) 30% 50% / 220%; overflow: hidden; }
+a.t8:hover { background: url(img/game-tile.webp) 30% 50% / 240%; }
 .t8-text { background: var(--paper); border: 1px solid var(--ink); padding: 6px 8px; margin-right: calc(var(--u) * 1); font-size: max(11px, calc(var(--u) * .31)); }
 .t8 .num { color: #fff; text-shadow: 1px 1px 0 #000; }
 .t5 { display: flex; flex-direction: column; gap: 4px; }
@@ -145,7 +145,7 @@ dialog::backdrop { background: rgb(255 216 61 / .55); }
 .close:focus-visible { outline-color: #fff; }
 .body { background: #fffef5; padding: 18px 20px; overflow: auto; overscroll-behavior: contain; font-size: 14px; line-height: 1.6; }
 .body > * + * { margin-top: 14px; }
-.cv > div > * + * { margin-top: 14px; }
+.cv > div > * + *, .cv > div > div > * + * { margin-top: 14px; }
 .body p { max-width: 68ch; }
 .shot { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
 .body table { border-collapse: collapse; }
@@ -155,6 +155,15 @@ dialog::backdrop { background: rgb(255 216 61 / .55); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .cv h3 { font-size: 17px; letter-spacing: -.03em; background: var(--paper); border: 1px solid var(--ink); padding: 2px 8px; margin-top: 24px; }
 .cv dl { display: grid; grid-template-columns: 8.500em 1fr; gap: 10px 16px; }
+
+/* Pages of their own: one per project, and the one in Portuguese */
+.document { min-height: 100dvh; padding: 24px 8px; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, var(--paper); }
+.window { max-width: 760px; margin: 0 auto; padding: 0 3px 3px; border-radius: 8px 8px 0 0; background: var(--xp); box-shadow: 4px 6px 0 rgb(0 0 0 / .3); overflow: hidden; }
+.window .bar { cursor: default; touch-action: auto; padding: 6px 10px; }
+.window .bar a { color: #fff; font: bold 14px "Trebuchet MS", Verdana, sans-serif; }
+.document h1 { font-size: 34px; }
+.document h2 { font-size: 17px; letter-spacing: -.03em; margin-top: 28px; }
+.more li { margin-top: 4px; }
 
 /* The job comparison */
 textarea { display: block; width: 100%; margin: 8px 0 12px; border: 2px inset #d8d2b0; background: #fff; padding: 8px; resize: vertical; }
