@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/board.js"></script>
 <script type="module" src="js/game.js"></script>
 <script type="module" src="js/ai.js"></script>
 <script type="module" src="js/detector.js"></script>
@@ -136,7 +137,15 @@
   <div class="bar"><h2 id="game-title">Beat my model</h2><button type="button" class="close" aria-label="Close">×</button></div>
   <div class="body">
     <p id="game-text" aria-live="polite"></p>
-    <p class="actions"><button type="button" class="xp" id="game-start">Start</button> <button type="button" class="xp" id="game-skip">Just show me the answer</button></p>
+    <p class="actions"><button type="button" class="xp" id="game-start">Start</button> <button type="button" class="xp" id="game-skip">Just show me the answer</button> <button type="button" class="xp" id="board-toggle">Leaderboard</button></p>
+    <form id="save" class="actions" hidden>
+      <label for="player">Your name</label>
+      <input id="player" maxlength="13" autocomplete="nickname" spellcheck="false" required>
+      <button class="xp">Save my score</button>
+      <span id="save-text" role="status"></span>
+    </form>
+    <div id="board" hidden></div>
+    <div id="photo-area">
     <div class="timer"><div id="timer"></div></div>
     <p class="small drag">Drag the photo sideways to see the rest.</p>
     <div class="photo-scroll">
@@ -144,6 +153,7 @@
         <img id="game-photo" src="img/game-1.webp" width="1200" height="860" alt="Branches of a stone pine photographed by a drone, with small pale cones at some of the tips" loading="lazy">
         <svg id="marks" viewBox="0 0 1200 860" aria-hidden="true"></svg>
       </div>
+    </div>
     </div>
   </div>
 </dialog>

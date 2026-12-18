@@ -7,6 +7,16 @@ import { extname, join, normalize } from 'node:path';
 if (existsSync('.env')) process.loadEnvFile(); else console.warn('No .env file: the AI is off.');
 globalThis.Netlify = { env: { get: (name) => process.env[name] } };
 const { default: ai } = await import('../netlify/functions/ai.mjs');
+const { scores } = await import('../netlify/lib/scores.mjs');
+
+// The local leaderboard only lives until the server stops
+const saved = new Map();
+const store = {
+  list: async () => ({ blobs: [...saved.keys()].map((key) => ({ key })) }),
+  get: async (key) => JSON.parse(saved.get(key)),
+  setJSON: async (key, value) => { saved.set(key, JSON.stringify(value)); },
+  delete: async (key) => { saved.delete(key); },
+};
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
 
 createServer(async (req, res) => {
@@ -15,6 +25,11 @@ createServer(async (req, res) => {
     if (url.pathname === '/api/visit') { res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"number":34}'); return; } // not a real visit
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
+    if (url.pathname === '/api/scores') {
+      const { status = 200, ...data } = await scores(JSON.parse(Buffer.concat(chunks)), store);
+      res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(data));
+      return;
+    }
     const response = await ai(new Request(url, { method: 'POST', body: Buffer.concat(chunks) }));
     res.writeHead(response.status, { 'Content-Type': 'application/json' }).end(await response.text());
     return;

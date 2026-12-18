@@ -137,7 +137,7 @@ a.xp, a.xp:visited { color: #000; text-decoration: none; }
 dialog { width: min(720px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 0 3px 3px; border: 0; border-radius: 8px 8px 0 0; background: var(--xp); color: var(--ink); box-shadow: 4px 6px 0 rgb(0 0 0 / .3); overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; }
 /* The whole photo has to fit on the screen, or 20 seconds isn't fair */
-dialog.wide { width: min(1040px, calc(100vw - 16px), calc((100dvh - 230px) * 1.395 + 46px)); }
+dialog.wide { width: min(1040px, calc(100vw - 16px), calc((100dvh - 262px) * 1.395 + 46px)); }
 dialog::backdrop { background: rgb(255 216 61 / .55); }
 .bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 4px 8px; margin: 0 -3px; background: linear-gradient(#5aa0ff, var(--xp) 12%, #0a5be8 60%, #0843b8); color: #fff; touch-action: none; cursor: move; }
 .bar h2 { font: bold 14px "Trebuchet MS", Verdana, sans-serif; text-shadow: 1px 1px 1px #05246b; }
@@ -163,6 +163,16 @@ textarea { display: block; width: 100%; margin: 8px 0 12px; border: 2px inset #d
 .verdict.yes { background: #bdf0b0; }
 .verdict.partly { background: #ffe680; }
 .verdict.no { background: #ffc4b5; }
+
+/* The leaderboard */
+#save input { width: 11em; border: 2px inset #d8d2b0; background: #fff; padding: 3px 6px; }
+#photo-area > * + *, #board > * + * { margin-top: 10px; }
+.board-scroll { overflow-x: auto; }
+#board table { width: 100%; }
+#board td, #board th { padding: 4px 10px; white-space: nowrap; }
+#board td:nth-child(n + 3):not([colspan]) { text-align: right; }
+#board .you { background: #ffc21a; font-weight: bold; }
+#board .model { background: #dfeaff; }
 
 /* The game */
 .timer { height: 14px; border: 1px solid #686868; border-radius: 3px; background: #fff; padding: 2px; }
@@ -209,7 +219,8 @@ textarea { display: block; width: 100%; margin: 8px 0 12px; border: 2px inset #d
   .log button { padding: 6px 0; font-size: 13px; }
   .log details { font-size: 12px; }
   #ask input { font-size: 16px; }
-  textarea { font-size: 16px; }
+  textarea, #save input { font-size: 16px; }
+  #board td, #board th { padding: 4px; font-size: 11px; }
   #seeds { width: 84px; height: 84px; }
   .num { font-size: 18px; }
   .t8 { grid-area: 3 / 1 / 4 / 9; height: calc(8 * var(--u)); }

@@ -3,8 +3,9 @@ import { beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { PROJECTS, SKILLS } from './js/projects.js';
 import { retrieve } from './js/retrieve.js';
-import { score } from './js/game.js';
+import { PHOTOS, points, score } from './js/game.js';
 import { count } from './netlify/lib/count.mjs';
+import { cleanName, judge, scores } from './netlify/lib/scores.mjs';
 
 const facts = JSON.parse(readFileSync('data/facts.json', 'utf8'));
 let key = 'test';
@@ -103,6 +104,61 @@ test('visitors arriving together all get their own number', async () => {
   };
   const numbers = await Promise.all([1, 2, 3, 4].map(() => count(store)));
   assert.deepEqual(numbers.sort(), [1, 2, 3, 4]);
+});
+
+function memory() {
+  const saved = new Map();
+  return {
+    saved,
+    list: async () => ({ blobs: [...saved.keys()].map((key) => ({ key })) }),
+    get: async (key) => JSON.parse(saved.get(key)),
+    setJSON: async (key, value) => { saved.set(key, JSON.stringify(value)); },
+    delete: async (key) => { saved.delete(key); },
+  };
+}
+const middle = ([l, t, r, b]) => [(l + r) / 2, (t + b) / 2];
+const roundWith = (found, seconds = 10) => ({ photo: 0, clicks: PHOTOS[0].cones.slice(0, found).map(middle), seconds });
+const ana = 'a'.repeat(36), rui = 'b'.repeat(36);
+
+test('points reward accuracy before speed', () => {
+  assert.equal(points(1, 3), 1060);
+  assert.ok(points(0.15, 12) < points(0.82, 0));
+});
+
+test('rounds that could not happen are refused', () => {
+  assert.equal(judge(roundWith(13)).points, 1060);
+  for (const bad of [null, { ...roundWith(3), photo: 99 }, { ...roundWith(3), seconds: -5 }, { ...roundWith(13), seconds: 0.2 }, { ...roundWith(3), clicks: [['1', 2]] }]) assert.equal(judge(bad), null);
+});
+
+test('names are tidied, and rude or taken ones refused', () => {
+  assert.equal(cleanName('  João   P. '), 'João P.');
+  for (const bad of ['', '...', 'a/b', '<b>', 'x'.repeat(14), 'FUCK', 'f.u.c.k', 'M3rda', "João's model", 5]) assert.equal(cleanName(bad), null, String(bad));
+  for (const good of ['Conan', 'Scunthorpe', 'Pilar', 'Dickens', 'Cassandra', '日本']) assert.equal(cleanName(good), good);
+});
+
+test('only your own browser can change your row, and only a better round counts', async () => {
+  const store = memory();
+  assert.equal((await scores({ secret: ana, name: 'Ana', round: roundWith(8) }, store)).record, true);
+  assert.equal((await scores({ secret: rui, name: 'ana', round: roundWith(9) }, store)).status, 409);
+  const second = await scores({ secret: rui, name: 'Rui', round: roundWith(10) }, store);
+  assert.deepEqual(second.top.map((row) => [row.place, row.name, row.you]), [[1, 'Rui', true], [2, 'Ana', false]]);
+
+  const worse = await scores({ secret: ana, name: 'Ana', round: roundWith(3) }, store);
+  assert.deepEqual([worse.record, worse.you.found], [false, 8]);
+  const record = await scores({ secret: ana, name: 'Ana', round: roundWith(13) }, store);
+  assert.deepEqual([record.record, record.you.place, record.you.points], [true, 1, 1060]);
+
+  const renamed = await scores({ secret: ana, name: 'Ana Maria' }, store);
+  assert.deepEqual([renamed.you.name, renamed.you.points, renamed.total], ['Ana Maria', 1060, 2]);
+  assert.equal(store.saved.size, 2);
+  assert.ok(!JSON.stringify([renamed, ...store.saved]).includes(ana));
+});
+
+test('looking at the board saves nothing', async () => {
+  const store = memory();
+  assert.deepEqual(await scores({ secret: ana }, store), { top: [], you: null, total: 0, record: false });
+  assert.equal((await scores({}, store)).status, 400);
+  assert.equal(store.saved.size, 0);
 });
 
 test('bad requests never reach Gemini', async () => {
