@@ -87,6 +87,6 @@ export const PROJECTS = [
       'Choose a secret word of 2 to 12 letters, add a hint, and send the link to a friend. They get six tries, and can share the result without giving the word away.',
       'Guesses are checked on the server, so the word can’t be found in the page. Accents don’t count, and unfinished games are still there after a reload.',
     ],
-    links: [['Open Custom Termo', 'https://specialtermo.netlify.app/'], github('custom-termo')],
+    links: [['Open Custom Termo', 'https://custom-termo.netlify.app/'], github('custom-termo')],
   },
 ];
