@@ -39,15 +39,16 @@ export const PROJECTS = [
     links: [],
   },
   {
-    id: 'bart-web', name: 'Bartolomeu Gusmão', skills: ['JavaScript', 'TypeScript', 'React'],
-    line: 'A painter’s portfolio, for my cousin.',
-    alt: 'The painter’s home page, with a dark jungle painting filling the screen',
+    id: 'rescaldo', name: 'Rescaldo', skills: ['Python', 'TypeScript', 'React', 'APIs', 'Automated tests'],
+    line: 'Portugal’s big wildfires, replayed in 3D.',
+    alt: 'A 3D map of Portugal with every burned area since 1975 in red, and markers on the large fires',
     text: [
-      'A quiet site that stays out of the way of the paintings, in Portuguese and English.',
-      'Every page is turned into plain HTML when the site is built, so it loads fast and search engines can read it. A script resizes new artworks and reads their titles and sizes from the file names.',
+      'Rescaldo is what Portuguese firefighters call the work that starts when the flames are down. The site replays 13 large fires hour by hour on 3D terrain, with satellite images from before and after, the wind, and how badly each place burned. It also maps every burned area since 1975.',
+      'A Python pipeline joins data from satellites, weather archives and official fire records into one small package per fire. The browser draws the rest with Three.js. For the 2025 and 2026 fires, heat seen by Meteosat every 10 minutes fills the gaps between satellite passes. On passes I hid to test it, the overlap with the real fire rose from 41% to 65%.',
+      'There’s also a “what if” tool: change the wind or humidity and see how the fire might have spread. It’s for learning, not for predicting.',
     ],
-    note: 'The code is private.',
-    links: [['Visit bartolomeugusmao.pt', 'https://bartolomeugusmao.pt']],
+    note: 'Not for emergency use. The code is private.',
+    links: [['Open Rescaldo', 'https://rescaldo.netlify.app/']],
   },
   {
     id: 'wordoftheday', name: 'Palavra do Dia', skills: ['Python', 'JavaScript', 'Serverless', 'Data storage', 'Raspberry Pi', 'APIs'],

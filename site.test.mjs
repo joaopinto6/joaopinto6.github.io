@@ -54,6 +54,7 @@ for (const [question, id] of [
   ['How accurate was the thesis model?', 'thesis-results'],
   ['Do you know Go?', 'bubble-todo'],
   ['how can I contact you', 'contact'],
+  ['Que projeto fizeste sobre incêndios?', 'rescaldo'],
   ['qual é o teu telemóvel?', 'contact'],
 ]) {
   test(`search by words: ${question}`, () => {
