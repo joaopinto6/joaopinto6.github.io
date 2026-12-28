@@ -1,4 +1,5 @@
-import { PROJECTS, SKILLS } from './projects.js';
+import './embed.js';
+import { PROJECTS, SKILLS, facebookVideo, picture } from './projects.js';
 
 const $ = (id) => document.getElementById(id);
 const link = ([label, url]) => `<a href="${url}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
@@ -113,13 +114,15 @@ for (const element of document.querySelectorAll('[data-say]')) {
 
 /* ---------- Windows: each one opens from its own address, such as #cv or #florpinea ---------- */
 
-function showProject({ id, name, alt, text, table, note, links, skills }) {
+function showProject(project) {
+  const { name, text, table, note, links, skills } = project;
   $('project-title').textContent = name;
   const rows = table?.map((row, i) => `<tr>${row.map((cell) => (i ? `<td>${cell}</td>` : `<th scope="col">${cell}</th>`)).join('')}</tr>`);
   $('project-body').innerHTML = `
-    <img class="shot" src="img/${id}.webp" alt="${alt}" data-see="screenshot 0.95">
+    ${picture(project)}
     ${links.length ? `<p class="links">${links.map(link).join('')}</p>` : ''}
     ${text.map((p) => `<p>${p}</p>`).join('')}
+    ${facebookVideo(project)}
     ${rows ? `<table><thead>${rows[0]}</thead><tbody>${rows.slice(1).join('')}</tbody></table>` : ''}
     <p><strong>Uses</strong> ${skills.join(', ')}</p>
     ${note ? `<p class="small">${note}</p>` : ''}`;
@@ -142,6 +145,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('close', () => {
     if (dialog.returnValue !== 'switch') history.replaceState(null, '', location.pathname + location.search);
     dialog.returnValue = '';
+    if (dialog.id === 'project') $('project-body').replaceChildren(); // stops any video
   });
 
   // Drag a window by its title bar

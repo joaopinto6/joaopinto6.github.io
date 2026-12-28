@@ -55,6 +55,7 @@ for (const [question, id] of [
   ['Do you know Go?', 'bubble-todo'],
   ['how can I contact you', 'contact'],
   ['Que projeto fizeste sobre incêndios?', 'rescaldo'],
+  ['Do you have experience with cameras or edge AI?', 'atalaia'],
   ['qual é o teu telemóvel?', 'contact'],
 ]) {
   test(`search by words: ${question}`, () => {

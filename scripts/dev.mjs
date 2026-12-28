@@ -17,7 +17,7 @@ const store = {
   setJSON: async (key, value) => { saved.set(key, JSON.stringify(value)); },
   delete: async (key) => { saved.delete(key); },
 };
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.mp4': 'video/mp4' };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:5173');
@@ -37,5 +37,11 @@ createServer(async (req, res) => {
   const path = normalize(url.pathname.replace(/\/$/, '/index.html'));
   const type = TYPES[extname(path)];
   const file = type && await readFile(join(process.cwd(), path)).catch(() => null);
+  const [, from, to] = (file && req.headers.range?.match(/^bytes=(\d+)-(\d*)$/)) || [];
+  if (from) { // browsers ask for videos in pieces
+    const end = Math.min(Number(to || file.length - 1), file.length - 1);
+    res.writeHead(206, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${end}/${file.length}` }).end(file.subarray(Number(from), end + 1));
+    return;
+  }
   res.writeHead(file ? 200 : 404, { 'Content-Type': type ?? 'text/plain', 'Cache-Control': 'no-store' }).end(file || 'Not found');
 }).listen(5173, '127.0.0.1', () => console.log('http://localhost:5173'));

@@ -71,14 +71,19 @@ export const PROJECTS = [
     links: [['Open Cinema Tagus', 'https://cinema-tagus.netlify.app/'], github('cinema-tagus')],
   },
   {
-    id: 'spotify-albumcover', name: 'Spotify album cover', skills: ['JavaScript', 'APIs'],
-    line: 'Turns a spare screen into a record sleeve.',
-    alt: 'The cover of “Ilusão Crónica” centred on a grey background, above the song’s name',
+    id: 'atalaia', name: 'Atalaia', skills: ['Python', 'JavaScript', 'Computer vision', 'Data storage', 'Raspberry Pi', 'APIs', 'Installable apps', 'Automated tests'],
+    line: 'A camera that counts a viewpoint’s visitors and watches for fire and smoke.',
+    alt: 'A drawing of a round stone viewpoint, where a camera counts three visitors',
+    video: 'video/atalaia.mp4',
     text: [
-      'It shows the cover of whatever you’re playing on Spotify, as big as it fits, and paints the background to match.',
-      'There’s no server: the page logs in to Spotify by itself and checks for a new song every five seconds.',
+      'A friend and I are building this for parish councils. The first one is running at the Miradouro da Liberdade in Lavacolhos, near Fundão, where we installed it in December 2026 and are testing it with the parish.',
+      'A 4-megapixel camera is wired to a Raspberry Pi 5 with a Hailo-8 AI chip. The Pi finds people and counts visits by itself, on site. Visitors scan a QR code to take a souvenir photo, with a button or a thumbs up, or to explore the viewpoint in 3D. The parish sees it all in an app on the phone: live view, busiest hours, a heatmap and reports.',
+      'It also watches the landscape for fire and smoke. When it sees something, the parish gets an alert on the phone with the picture, so a person can check if it’s real.',
+      'The hard part is counting people and not detections. Someone who walks behind the stone wall comes back as a “new” person, so visits are pieced together from time, the single entrance and how each person looks. That description is erased after a day or two.',
     ],
-    links: [['Open Spotify album cover', 'https://spotify-albumcover.netlify.app/'], github('spotify-albumcover')],
+    facebook: { url: 'https://www.facebook.com/reel/2374453826821137/', title: 'Video shared by the parish of Lavacolhos', text: 'Real footage from the viewpoint, shared by the parish on Facebook:' },
+    note: 'The video is in Portuguese, uses example numbers and shows the finished product. The code is private.',
+    links: [],
   },
   {
     id: 'custom-termo', name: 'Custom Termo', skills: ['JavaScript', 'Serverless', 'Data storage', 'APIs', 'Automated tests'],
@@ -91,3 +96,12 @@ export const PROJECTS = [
     links: [['Open Custom Termo', 'https://custom-termo.netlify.app/'], github('custom-termo')],
   },
 ];
+
+// The picture at the top of a project, or its video. "root" is "/" on pages that are not the home page.
+export const picture = ({ id, alt, video }, root = '') => (video
+  ? `<video class="shot" controls playsinline preload="none" poster="${root}img/${id}.webp" width="960" height="540" aria-label="${alt}" data-see="video 0.95"><source src="${root}${video}" type="video/mp4"></video>`
+  : `<img class="shot" src="${root}img/${id}.webp" width="960" height="600" alt="${alt}" data-see="screenshot 0.95">`);
+
+export const facebookVideo = ({ facebook }) => (facebook
+  ? `<p>${facebook.text}</p><div><button type="button" class="xp" data-facebook="${facebook.url}" data-title="${facebook.title}">Show the video from Facebook</button></div>`
+  : '');
