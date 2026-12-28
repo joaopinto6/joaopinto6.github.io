@@ -81,8 +81,12 @@ export const PROJECTS = [
       'It also watches the landscape for fire and smoke. When it sees something, the parish gets an alert on the phone with the picture, so a person can check if it’s real.',
       'The hard part is counting people and not detections. Someone who walks behind the stone wall comes back as a “new” person, so visits are pieced together from time, the single entrance and how each person looks. That description is erased after a day or two.',
     ],
-    facebook: { url: 'https://www.facebook.com/reel/2374453826821137/', title: 'Video shared by the parish of Lavacolhos', text: 'Real footage from the viewpoint, shared by the parish on Facebook:' },
-    note: 'The video is in Portuguese, uses example numbers and shows the finished product. The code is private.',
+    footage: {
+      video: 'video/miradouro.mp4', poster: 'img/miradouro.webp',
+      alt: 'A week of visitors at the viewpoint in 30 seconds, drawn as coloured silhouettes, with a running count',
+      text: 'Real footage from the viewpoint, <a href="https://www.facebook.com/reel/2374453826821137/" target="_blank" rel="noopener">shared by the parish on Facebook</a>:',
+    },
+    note: 'The first video is in Portuguese, uses example numbers and shows the finished product. The code is private.',
     links: [],
   },
   {
@@ -97,11 +101,13 @@ export const PROJECTS = [
   },
 ];
 
-// The picture at the top of a project, or its video. "root" is "/" on pages that are not the home page.
+// "root" is "/" on pages that are not the home page. "playsinline" stops iPhones from going full screen.
+const player = (src, poster, alt, root) => `<video class="shot" controls playsinline preload="none" poster="${root}${poster}" width="960" height="540" aria-label="${alt}" data-see="video 0.95"><source src="${root}${src}" type="video/mp4"></video>`;
+
+// The picture at the top of a project, or its video
 export const picture = ({ id, alt, video }, root = '') => (video
-  ? `<video class="shot" controls playsinline preload="none" poster="${root}img/${id}.webp" width="960" height="540" aria-label="${alt}" data-see="video 0.95"><source src="${root}${video}" type="video/mp4"></video>`
+  ? player(video, `img/${id}.webp`, alt, root)
   : `<img class="shot" src="${root}img/${id}.webp" width="960" height="600" alt="${alt}" data-see="screenshot 0.95">`);
 
-export const facebookVideo = ({ facebook }) => (facebook
-  ? `<p>${facebook.text}</p><div><button type="button" class="xp" data-facebook="${facebook.url}" data-title="${facebook.title}">Show the video from Facebook</button></div>`
-  : '');
+// A second video, further down
+export const footage = ({ footage: extra }, root = '') => (extra ? `<p>${extra.text}</p>\n    ${player(extra.video, extra.poster, extra.alt, root)}` : '');

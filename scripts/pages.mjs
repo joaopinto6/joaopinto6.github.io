@@ -2,14 +2,14 @@
 // index.html and the sitemap. Run "npm run pages" after changing a project.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { PROJECTS, SKILLS, facebookVideo, picture } from '../js/projects.js';
+import { PROJECTS, SKILLS, footage, picture } from '../js/projects.js';
 
 const SITE = 'https://joaopinto6.github.io';
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const link = ([label, url]) => `<a href="${url.startsWith('#') ? `/${url}` : url}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
 
 function projectPage(project) {
-  const { id, name, line, text, table, note, links, skills, facebook } = project;
+  const { id, name, line, text, table, note, links, skills } = project;
   const url = `${SITE}/projects/${id}/`;
   const title = `${name}, by João Mey Pinto`;
   const description = `${line} ${text[0]}`.slice(0, 155).replace(/\s+\S*$/, '…');
@@ -37,7 +37,6 @@ function projectPage(project) {
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-${facebook ? '<script type="module" src="/js/embed.js"></script>' : ''}
 </head>
 <body class="document">
 <main class="window">
@@ -48,7 +47,7 @@ ${facebook ? '<script type="module" src="/js/embed.js"></script>' : ''}
     ${picture(project, '/')}
     ${links.length ? `<p class="links">${links.map(link).join('')}</p>` : ''}
     ${text.map((p) => `<p>${p}</p>`).join('\n    ')}
-    ${facebookVideo(project)}
+    ${footage(project, '/')}
     ${table ? `<table><thead><tr>${table[0].map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${table.slice(1).map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
     <p><strong>Uses</strong> ${skills.join(', ')}</p>
     ${note ? `<p class="small">${note}</p>` : ''}

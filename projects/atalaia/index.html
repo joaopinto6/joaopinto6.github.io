@@ -14,7 +14,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Atalaia","url":"https://joaopinto6.github.io/projects/atalaia/","description":"A camera that counts a viewpoint’s visitors and watches for fire and smoke.","image":"https://joaopinto6.github.io/img/atalaia.webp","keywords":"Python, JavaScript, Computer vision, Data storage, Raspberry Pi, APIs, Installable apps, Automated tests","author":{"@type":"Person","@id":"https://joaopinto6.github.io/#joao","name":"João Mey Pinto","url":"https://joaopinto6.github.io/"}}</script>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script type="module" src="/js/embed.js"></script>
 </head>
 <body class="document">
 <main class="window">
@@ -27,9 +26,10 @@
     <p>A 4-megapixel camera is wired to a Raspberry Pi 5 with a Hailo-8 AI chip. The Pi finds people and counts visits by itself, on site. Visitors scan a QR code to take a souvenir photo, with a button or a thumbs up, or to explore the viewpoint in 3D. The parish sees it all in an app on the phone: live view, busiest hours, a heatmap and reports.</p>
     <p>It also watches the landscape for fire and smoke. When it sees something, the parish gets an alert on the phone with the picture, so a person can check if it’s real.</p>
     <p>The hard part is counting people and not detections. Someone who walks behind the stone wall comes back as a “new” person, so visits are pieced together from time, the single entrance and how each person looks. That description is erased after a day or two.</p>
-    <p>Real footage from the viewpoint, shared by the parish on Facebook:</p><div><button type="button" class="xp" data-facebook="https://www.facebook.com/reel/2374453826821137/" data-title="Video shared by the parish of Lavacolhos">Show the video from Facebook</button></div>
+    <p>Real footage from the viewpoint, <a href="https://www.facebook.com/reel/2374453826821137/" target="_blank" rel="noopener">shared by the parish on Facebook</a>:</p>
+    <video class="shot" controls playsinline preload="none" poster="/img/miradouro.webp" width="960" height="540" aria-label="A week of visitors at the viewpoint in 30 seconds, drawn as coloured silhouettes, with a running count" data-see="video 0.95"><source src="/video/miradouro.mp4" type="video/mp4"></video>
     <p><strong>Uses</strong> Python, JavaScript, Computer vision, Data storage, Raspberry Pi, APIs, Installable apps, Automated tests</p>
-    <p class="small">The video is in Portuguese, uses example numbers and shows the finished product. The code is private.</p>
+    <p class="small">The first video is in Portuguese, uses example numbers and shows the finished product. The code is private.</p>
     <h2>More by João</h2>
     <p>João Mey Pinto is a software and AI engineer in Lisbon. <a href="/">See the whole portfolio</a> or <a href="/#cv">read the CV</a>.</p>
     <ul class="more">

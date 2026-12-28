@@ -1,5 +1,4 @@
-import './embed.js';
-import { PROJECTS, SKILLS, facebookVideo, picture } from './projects.js';
+import { PROJECTS, SKILLS, footage, picture } from './projects.js';
 
 const $ = (id) => document.getElementById(id);
 const link = ([label, url]) => `<a href="${url}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
@@ -122,7 +121,7 @@ function showProject(project) {
     ${picture(project)}
     ${links.length ? `<p class="links">${links.map(link).join('')}</p>` : ''}
     ${text.map((p) => `<p>${p}</p>`).join('')}
-    ${facebookVideo(project)}
+    ${footage(project)}
     ${rows ? `<table><thead>${rows[0]}</thead><tbody>${rows.slice(1).join('')}</tbody></table>` : ''}
     <p><strong>Uses</strong> ${skills.join(', ')}</p>
     ${note ? `<p class="small">${note}</p>` : ''}`;
