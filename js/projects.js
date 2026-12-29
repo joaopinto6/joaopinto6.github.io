@@ -42,12 +42,13 @@ export const PROJECTS = [
     id: 'rescaldo', name: 'Rescaldo', skills: ['Python', 'TypeScript', 'React', 'APIs', 'Automated tests'],
     line: 'Portugal’s big wildfires, replayed in 3D.',
     alt: 'A 3D map of Portugal with every burned area since 1975 in red, and markers on the large fires',
+    video: 'video/rescaldo.mp4',
     text: [
       'Rescaldo is what Portuguese firefighters call the work that starts when the flames are down. The site replays 13 large fires hour by hour on 3D terrain, with satellite images from before and after, the wind, and how badly each place burned. It also maps every burned area since 1975.',
       'A Python pipeline joins data from satellites, weather archives and official fire records into one small package per fire. The browser draws the rest with Three.js. For the 2025 and 2026 fires, heat seen by Meteosat every 10 minutes fills the gaps between satellite passes. On passes I hid to test it, the overlap with the real fire rose from 41% to 65%.',
       'There’s also a “what if” tool: change the wind or humidity and see how the fire might have spread. It’s for learning, not for predicting.',
     ],
-    note: 'Not for emergency use. The code is private.',
+    note: 'The video is in Portuguese. Not for emergency use. The code is private.',
     links: [['Open Rescaldo', 'https://rescaldo.netlify.app/']],
   },
   {

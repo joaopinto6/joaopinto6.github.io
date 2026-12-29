@@ -21,13 +21,13 @@
   <article class="body">
     <h1>Rescaldo</h1>
     <p>Portugal’s big wildfires, replayed in 3D.</p>
-    <img class="shot" src="/img/rescaldo.webp" width="960" height="600" alt="A 3D map of Portugal with every burned area since 1975 in red, and markers on the large fires" data-see="screenshot 0.95">
+    <video class="shot" controls playsinline preload="none" poster="/img/rescaldo.webp" width="960" height="540" aria-label="A 3D map of Portugal with every burned area since 1975 in red, and markers on the large fires" data-see="video 0.95"><source src="/video/rescaldo.mp4" type="video/mp4"></video>
     <p class="links"><a href="https://rescaldo.netlify.app/" target="_blank" rel="noopener">Open Rescaldo</a></p>
     <p>Rescaldo is what Portuguese firefighters call the work that starts when the flames are down. The site replays 13 large fires hour by hour on 3D terrain, with satellite images from before and after, the wind, and how badly each place burned. It also maps every burned area since 1975.</p>
     <p>A Python pipeline joins data from satellites, weather archives and official fire records into one small package per fire. The browser draws the rest with Three.js. For the 2025 and 2026 fires, heat seen by Meteosat every 10 minutes fills the gaps between satellite passes. On passes I hid to test it, the overlap with the real fire rose from 41% to 65%.</p>
     <p>There’s also a “what if” tool: change the wind or humidity and see how the fire might have spread. It’s for learning, not for predicting.</p>
     <p><strong>Uses</strong> Python, TypeScript, React, APIs, Automated tests</p>
-    <p class="small">Not for emergency use. The code is private.</p>
+    <p class="small">The video is in Portuguese. Not for emergency use. The code is private.</p>
     <h2>More by João</h2>
     <p>João Mey Pinto is a software and AI engineer in Lisbon. <a href="/">See the whole portfolio</a> or <a href="/#cv">read the CV</a>.</p>
     <ul class="more">
